@@ -39,6 +39,20 @@ const valida = (h, m) => Number.isInteger(h) && Number.isInteger(m) && h >= 0 &&
 // Hace falta una orden al principio (añade, apunta, anota, pon, agrega, mete, incluye) y decir «a/en/de la compra» o «a la lista»,
 // o empezar por «lista de la compra:». Así «hacer la compra el sábado» sigue siendo un evento.
 const MAX_ARTICULOS = 20;
+// Una lista de artículos separados por comas o «y» («leche, pan y huevos») → artículos limpios, sin repetidos.
+export function articulosDeTexto(resto) {
+  const avisos = [];
+  const trozos = resto.split(/\s*(?:,|;|\n)\s*|\s+y\s+/i).map((t) =>
+    t.replace(/\bpor favor\b/ig, ' ').replace(/^(?:el|la|los|las)\s+/i, '').replace(/^[\s:.\-]+|[\s:.\-]+$/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const vistos = new Set(); const articulos = [];
+  for (const t of trozos) {
+    const clave = t.toLowerCase(); if (vistos.has(clave)) continue; vistos.add(clave);
+    const x = t.slice(0, 200); articulos.push(x.charAt(0).toUpperCase() + x.slice(1));
+  }
+  if (articulos.length > MAX_ARTICULOS) { avisos.push(`Solo apunto ${MAX_ARTICULOS} artículos de una vez: el resto, en otra frase.`); articulos.length = MAX_ARTICULOS; }
+  return { articulos, avisos };
+}
+
 function interpretarCompra(orig, n) {
   const verbo = /^(?:(?:por favor|oye|vale|venga)[ ,]+)?(?:a[nñ]ade|a[nñ]adir|apunta(?:me)?|anota(?:me)?|pon(?:me)?|agrega|agregar|mete|incluye)\b[ ,:]*/.exec(n);
   const prefijo = !verbo && /^lista\s+de\s+(?:la\s+)?compras?\b[ ,:]*/.exec(n);
@@ -52,15 +66,7 @@ function interpretarCompra(orig, n) {
     if (!dest) return null;
     resto = (orig.slice(ini, ini + dest.index) + ' ' + orig.slice(ini + dest.index + dest[0].length)).trim();
   }
-  const avisos = [];
-  let trozos = resto.split(/\s*(?:,|;|\n)\s*|\s+y\s+/i).map((t) =>
-    t.replace(/\bpor favor\b/ig, ' ').replace(/^(?:el|la|los|las)\s+/i, '').replace(/^[\s:.\-]+|[\s:.\-]+$/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
-  const vistos = new Set(); const articulos = [];
-  for (const t of trozos) {
-    const clave = t.toLowerCase(); if (vistos.has(clave)) continue; vistos.add(clave);
-    const x = t.slice(0, 200); articulos.push(x.charAt(0).toUpperCase() + x.slice(1));
-  }
-  if (articulos.length > MAX_ARTICULOS) { avisos.push(`Solo apunto ${MAX_ARTICULOS} artículos de una vez: el resto, en otra frase.`); articulos.length = MAX_ARTICULOS; }
+  const { articulos, avisos } = articulosDeTexto(resto);
   return { accion: 'compra', ok: articulos.length > 0, sinTitulo: articulos.length === 0, articulos, avisos };
 }
 

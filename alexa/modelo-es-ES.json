@@ -1,0 +1,138 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "organizador casero",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "ComprarIntent",
+          "slots": [
+            {
+              "name": "articulo",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "añade {articulo}",
+            "añade {articulo} a la compra",
+            "añade {articulo} en la compra",
+            "añade {articulo} a la lista de la compra",
+            "añade {articulo} en la lista de la compra",
+            "apunta {articulo}",
+            "apunta {articulo} a la compra",
+            "apunta {articulo} en la compra",
+            "apunta {articulo} a la lista de la compra",
+            "apunta {articulo} en la lista de la compra",
+            "anota {articulo}",
+            "anota {articulo} a la compra",
+            "anota {articulo} en la compra",
+            "anota {articulo} a la lista de la compra",
+            "anota {articulo} en la lista de la compra",
+            "pon {articulo}",
+            "pon {articulo} a la compra",
+            "pon {articulo} en la compra",
+            "pon {articulo} a la lista de la compra",
+            "pon {articulo} en la lista de la compra",
+            "mete {articulo}",
+            "mete {articulo} a la compra",
+            "mete {articulo} en la compra",
+            "mete {articulo} a la lista de la compra",
+            "mete {articulo} en la lista de la compra",
+            "necesitamos {articulo}",
+            "hay que comprar {articulo}",
+            "falta {articulo}",
+            "faltan {articulo}",
+            "compra {articulo}"
+          ]
+        },
+        {
+          "name": "EventoIntent",
+          "slots": [
+            {
+              "name": "frase",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "crea {frase}",
+            "crea un evento {frase}",
+            "nuevo evento {frase}",
+            "agenda {frase}",
+            "programa {frase}",
+            "apunta en el calendario {frase}",
+            "añade al calendario {frase}",
+            "añade en el calendario {frase}",
+            "pon en el calendario {frase}"
+          ]
+        },
+        {
+          "name": "DiaIntent",
+          "slots": [
+            {
+              "name": "dia",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "{dia}",
+            "el {dia}",
+            "para el {dia}",
+            "para {dia}",
+            "es el {dia}",
+            "el día {dia}"
+          ]
+        },
+        {
+          "name": "DeshacerIntent",
+          "samples": [
+            "deshaz",
+            "deshazlo",
+            "deshacer",
+            "deshaz eso",
+            "borra lo último",
+            "quita lo último",
+            "quita eso",
+            "borra eso"
+          ]
+        },
+        {
+          "name": "FinIntent",
+          "samples": [
+            "nada más",
+            "ya está",
+            "eso es todo",
+            "ya he terminado",
+            "he terminado",
+            "listo",
+            "no quiero nada más",
+            "ya no más"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // node --test tests/frase.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { interpretarFrase } from '../js/frase.js';
+import { interpretarFrase, articulosDeTexto } from '../js/frase.js';
 
 // Hoy = lunes 23/11/2026, son las 10:00
 const HOY = '2026-11-23';
@@ -185,4 +185,10 @@ test('lista de la compra: límites', () => {
   assert.equal(r.articulos.length, 20);
   assert.equal(r.avisos.length, 1);
   assert.equal(f('añade ' + 'x'.repeat(500) + ' a la compra').articulos[0].length, 200);
+});
+
+test('articulosDeTexto: lista suelta (la usa Alexa)', () => {
+  assert.deepEqual(articulosDeTexto('leche, pan y huevos').articulos, ['Leche', 'Pan', 'Huevos']);
+  assert.deepEqual(articulosDeTexto('la leche y la leche').articulos, ['Leche']);
+  assert.deepEqual(articulosDeTexto('').articulos, []);
 });
